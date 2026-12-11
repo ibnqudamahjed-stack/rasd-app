@@ -240,8 +240,13 @@ $('supportBulkImport').addEventListener('click',()=>busy($('supportBulkImport'),
  await loadSupport();
  const failures=Array.isArray(result.errors)?result.errors:[];
  const summary='تم إنشاء '+Number(result.created||0)+' حسابًا، وتجاوز '+Number(result.skipped||0)+' حسابًا موجودًا. أخطاء: '+failures.length;
- message(summary+(failures.length?'\n'+failures.slice(0,10).map(x=>'الصف '+x.row+': '+x.error).join('\n'):''),failures.length>0);
- await showDialog({title:failures.length?'انتهى الاستيراد مع ملاحظات':'اكتمل الاستيراد',body:summary,success:!failures.length});
+ const detail=failures.slice(0,8).map((x,i)=>'الخطأ '+(i+1)+': '+String(x.error||'خطأ غير محدد')).join('\n');
+ const resultBox=$('supportBulkPreview');
+ resultBox.textContent=summary+(detail?'\n\nتفاصيل أول '+Math.min(failures.length,8)+' أخطاء:\n'+detail:'');
+ resultBox.style.whiteSpace='pre-wrap';
+ resultBox.classList.remove('hidden');
+ message(summary,failures.length>0);
+ await showDialog({title:failures.length?'انتهى الاستيراد مع أخطاء':'اكتمل الاستيراد',body:summary+(detail?'\n\n'+detail:''),success:!failures.length});
 }));
 
 $('supportRefresh').addEventListener('click',()=>busy($('supportRefresh'),loadSupport));
