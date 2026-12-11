@@ -9,7 +9,36 @@ header .school-identity img{display:block;width:100%;max-width:175px;height:135p
 .school-identity .identity-lines{font-weight:700;line-height:1.85;font-size:clamp(13px,2.6vw,19px);color:#fff}
 .school-identity .identity-lines div{white-space:nowrap}
 @media(max-width:600px){.school-identity{grid-template-columns:minmax(64px,1fr) minmax(0,2.4fr) minmax(64px,1fr);gap:5px}header .school-identity img{height:82px;max-width:90px}.school-identity .identity-lines{font-size:clamp(10px,2.65vw,14px);line-height:1.65}header{padding:14px 8px}}
-</style></head><body><header><div class="school-identity"><img src="./ministry-logo.png?v=1" alt="شعار وزارة التعليم"><div class="identity-lines"><div>المملكة العربية السعودية</div><div>وزارة التعليم</div><div>إدارة التعليم بجدة</div><div>ثانوية ابن قدامة</div></div><img src="./ibn-qudamah-logo.png?v=1" alt="شعار ثانوية ابن قدامة"></div><h1>رصد ابن قدامة</h1><p>ثانوية ابن قدامة | نظام الغياب والهروب من الحصص</p></header><main class="wrap"><div id="status" class="status">جاري تحميل التطبيق…</div>
+
+/* تحسين الهوية البصرية - Cairo وشعارات أصلية واضحة */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{font-family:'Cairo',Arial,sans-serif;color:#23464b;background:#f5f9f9}
+body,input,select,button,textarea{font-family:'Cairo',Arial,sans-serif}
+header{background:linear-gradient(180deg,#ffffff 0%,#f2f8f8 100%);color:#254c53;padding:23px 22px 21px;border-bottom:4px solid #416f77;box-shadow:0 3px 18px #173b4212}
+.school-identity{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1.3fr) minmax(180px,1fr);align-items:center;gap:18px;max-width:960px;margin:0 auto 18px;direction:rtl}
+header .school-identity img{width:100%;height:152px;max-width:250px;object-fit:contain;margin:0 auto;border:0;border-radius:0;background:transparent}
+.school-identity .identity-lines{font-size:clamp(12px,1.35vw,15px);font-weight:700;line-height:1.85;color:#31545a;letter-spacing:0}
+.school-identity .identity-lines div{white-space:nowrap}
+.school-identity .identity-lines div:last-child{font-weight:800;color:#1c6767}
+header h1{font-size:clamp(21px,2.3vw,29px);font-weight:800;line-height:1.5;color:#245e64;margin:0 0 2px}
+header p{font-size:13px;color:#5b7478;font-weight:600;line-height:1.8}
+.card{border-color:#dbe8e8;box-shadow:0 5px 22px #173b420a}
+h2{font-weight:800}label{font-weight:700}
+button{font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #82c2c0;outline-offset:2px}
+@media(max-width:650px){
+ header{padding:18px 9px 16px}
+ .school-identity{grid-template-columns:minmax(88px,1fr) minmax(150px,1.3fr) minmax(88px,1fr);gap:6px;margin-bottom:13px}
+ header .school-identity img{height:116px;max-width:150px}
+ .school-identity .identity-lines{font-size:clamp(10px,2.45vw,13px);line-height:1.85}
+ header h1{font-size:23px}
+ header p{font-size:11px}
+}
+@media(max-width:390px){
+ .school-identity{grid-template-columns:minmax(70px,1fr) minmax(142px,1.45fr) minmax(70px,1fr);gap:3px}
+ header .school-identity img{height:99px}
+ .school-identity .identity-lines{font-size:10px;line-height:1.8}
+}
+</style></head><body><header><div class="school-identity"><img src="./ministry-logo.png?v=2" alt="شعار وزارة التعليم"><div class="identity-lines"><div>المملكة العربية السعودية</div><div>وزارة التعليم</div><div>إدارة التعليم بجدة</div><div>ثانوية ابن قدامة</div></div><img src="./ibn-qudamah-logo.png?v=2" alt="شعار ثانوية ابن قدامة"></div><h1>رصد ابن قدامة</h1><p>ثانوية ابن قدامة | نظام الغياب والهروب من الحصص</p></header><main class="wrap"><div id="status" class="status">جاري تحميل التطبيق…</div>
 <section id="login" class="card hidden"><h2>تسجيل الدخول</h2><form id="loginForm"><label for="nationalId">رقم الهوية الوطنية</label><input id="nationalId" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="username" placeholder="أدخل رقم الهوية المكوّن من 10 أرقام" required><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required><button id="loginBtn" type="submit">تسجيل الدخول</button></form><p class="muted">استخدم كلمة مرور حسابك الحالية حتى يتم تفعيل كلمة المرور المبدئية للحسابات الجديدة.</p><details style="margin-top:16px"><summary style="cursor:pointer;color:#416f77">الدخول الاحتياطي بالبريد الإلكتروني (مؤقتًا)</summary><form id="backupLoginForm" style="margin-top:10px"><label for="backupEmail">البريد الإلكتروني الحالي</label><input id="backupEmail" type="email" autocomplete="username" required><label for="backupPassword">كلمة المرور الحالية</label><input id="backupPassword" type="password" autocomplete="current-password" required><button id="backupLoginBtn" type="submit" class="secondary">دخول احتياطي</button></form></details></section>
 <section id="app" class="hidden"><div class="card"><div class="toolbar" style="justify-content:space-between;align-items:center"><div><strong id="who"></strong> <span id="role" class="pill"></span></div><button id="logout" class="secondary" type="button">تسجيل الخروج</button></div></div>
 <div class="card"><h2>تسجيل حالة جديدة</h2><form id="recordForm"><div class="grid"><div><label for="classPick">الفصل</label><select id="classPick" required></select></div><div><label for="studentPick">الطالب</label><select id="studentPick" required></select></div><div><label for="datePick">التاريخ</label><input id="datePick" type="date" required></div><div><label for="periodPick">رقم الحصة</label><select id="periodPick" required><option value="">اختر الحصة</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div><div><label for="subjectPick">المادة</label><input id="subjectPick" required placeholder="مثال: الرياضيات"></div><div><label for="kindPick">نوع الحالة</label><select id="kindPick" required><option value="absence">غياب</option><option value="escape">هروب من الحصة</option></select></div></div><button id="saveBtn" type="submit">حفظ الحالة</button></form><p class="muted">لا يُسمح بتعديل أو حذف السجلات من هذه النسخة. تجنّب تسجيل الحالة مرتين.</p></div>
